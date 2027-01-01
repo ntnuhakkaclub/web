@@ -245,8 +245,11 @@ document.addEventListener('keydown', e=>{
   if(e.key==='ArrowLeft') stepLB(-1);
   if(e.key==='ArrowRight') stepLB(1);
 });
+let gcLast;
 function route(){
   const h = location.hash.replace('#','') || 'home';
+  if(gcLast===undefined) gcLast = h;
+  else if(gcLast!==h){ gcLast = h; if(window.goatcounter && goatcounter.count) goatcounter.count({path:'/'+h}); }
   const [page, arg] = h.split('/');
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',
     a.dataset.p===page || (page==='event' && (DATA.recommended.some(r=>r.id===arg)?a.dataset.p==='recommended':a.dataset.p==='events')) ||
@@ -311,5 +314,6 @@ window.addEventListener('hashchange', route);
 applyLang();
 route();
 </script>
+<script data-goatcounter="https://ntnuhakkaclub.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
